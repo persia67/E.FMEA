@@ -1,0 +1,147 @@
+I’ll inspect the repository structure and key files, then add a README that matches the project.I found that this is an HSE/FMEA dashboard, but it has no README yet. I’m checking the API routes and deployment scripts before writing and adding it.I inspected the application structure, scripts, API routes, and deployment configuration. I’ll now add a README at the repository root.# HSE RiskPro — E.FMEA
+
+A Persian-language, web-based HSE risk assessment and FMEA management system built with Next.js 15 and React 19. It supports hazard tracking, RPN scoring, corrective actions, AI-assisted analysis, reports, alerts, archiving, and Word/print exports.
+
+## Features
+
+- FMEA worksheets and hazard management
+- S/O/D initial and residual risk scoring
+- RPN calculation and automatic risk judgments
+- Google Gemini-powered risk analysis and batch hazard generation
+- CAPA corrective-action tracking
+- Interactive risk matrix
+- High-risk alerts and notification workflow
+- Periodic HSE report creation
+- Worksheet archiving and restoration
+- Official print views and Microsoft Word export
+- File/image import for extracting FMEA data
+- Central server synchronization with browser storage fallback
+- Windows Server and IIS deployment support
+
+## Technology Stack
+
+- Next.js 15 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Google Gemini API
+- PM2
+- IIS HTTP Platform Handler
+- Lucide React
+
+## Requirements
+
+- Node.js 20 or newer
+- npm
+- A Google Gemini API key
+
+## Installation
+
+```bash
+git clone https://github.com/persia67/E.FMEA.git
+cd E.FMEA
+npm install --legacy-peer-deps
+```
+
+## Environment Configuration
+
+Copy `.env.example` to `.env.local`:
+
+```bash
+cp .env.example .env.local
+```
+
+Configure:
+
+```dotenv
+GEMINI_API_KEY="your-gemini-api-key"
+APP_URL="http://localhost:3000"
+```
+
+## Development
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Production
+
+```bash
+npm run build
+npm start
+```
+
+The application listens on port `3000` by default.
+
+## Windows Server Deployment
+
+Run the included setup script:
+
+```bat
+deploy\setup-windows-server.bat
+```
+
+The script:
+
+- Verifies Node.js
+- Installs production dependencies
+- Builds the application
+- Opens port `3000` in Windows Firewall
+- Starts Next.js on `0.0.0.0:3000`
+
+For IIS deployment, `deploy/web.config` can be placed in the application directory.
+
+PM2 deployment is also available:
+
+```bash
+pm2 start deploy/ecosystem.config.js
+```
+
+## API Routes
+
+| Route | Purpose |
+|---|---|
+| `GET /api/fmea/data` | Load worksheets, reports, alerts, and users |
+| `POST /api/fmea/data` | Synchronize application data |
+| `POST /api/fmea/analyze` | Analyze a hazard with Gemini |
+| `POST /api/fmea/import-file` | Extract FMEA records from uploaded files or images |
+
+## Main Views
+
+- FMEA worksheet table
+- Hazard creation and editing
+- AI batch assistant
+- File and image import
+- Risk matrix
+- Periodic reports
+- Alert center
+- Archive manager
+- Database/schema view
+- Official print view
+
+## Data Storage
+
+The application primarily uses the central API at `/api/fmea/data`.
+
+When the server is unavailable, it falls back to browser `localStorage` keys:
+
+- `fmea_pro_worksheets_v2`
+- `fmea_pro_reports_v2`
+- `fmea_pro_alerts_v2`
+
+## Scripts
+
+```bash
+npm run dev          # Start development server
+npm run build        # Create production build
+npm start            # Start production server
+npm run start:server # Start on 0.0.0.0:3000
+npm run lint         # Run ESLint
+npm run clean        # Run the configured clean script
+```
+
+## License
+
+No license has been specified for this repository.
