@@ -1,26 +1,24 @@
-I’ll inspect the repository structure and key files, then add a README that matches the project.I found that this is an HSE/FMEA dashboard, but it has no README yet. I’m checking the API routes and deployment scripts before writing and adding it.I inspected the application structure, scripts, API routes, and deployment configuration. I’ll now add a README at the repository root.# HSE RiskPro — E.FMEA
+ساختار مخزن (repository) و فایل‌های کلیدی را بررسی می‌کنم و سپس یک فایل README متناسب با پروژه به آن می‌افزایم. متوجه شدم که این پروژه یک داشبورد HSE/FMEA است، اما هنوز فاقد فایل README می‌باشد. پیش از نگارش و افزودن این فایل، در حال بررسی مسیرهای API (API routes) و اسکریپت‌های استقرار (deployment scripts) هستم. ساختار برنامه، اسکریپت‌ها، مسیرهای API و پیکربندی استقرار را بررسی کردم. اکنون یک فایل README در ریشه مخزن اضافه خواهم کرد. # HSE RiskPro — E.FMEA
 
-A Persian-language, web-based HSE risk assessment and FMEA management system built with Next.js 15 and React 19. It supports hazard tracking, RPN scoring, corrective actions, AI-assisted analysis, reports, alerts, archiving, and Word/print exports.
+یک سامانه تحت وب و فارسی‌زبان برای ارزیابی ریسک HSE و مدیریت FMEA که با استفاده از Next.js 15 و React 19 توسعه یافته است. این سیستم از قابلیت‌هایی نظیر ردیابی مخاطرات، امتیازدهی RPN، اقدامات اصلاحی، تحلیل‌های مبتنی بر هوش مصنوعی، گزارش‌دهی، هشدارها، بایگانی و خروجی گرفتن به فرمت Word یا چاپ پشتیبانی می‌کند. ## ویژگی‌ها
 
-## Features
+- کاربرگ‌های FMEA و مدیریت مخاطرات
+- امتیازدهی به ریسک‌های اولیه و باقی‌مانده بر اساس شاخص‌های S/O/D (شدت، وقوع، تشخیص)
+- محاسبه عدد اولویت ریسک (RPN) و ارزیابی خودکار ریسک‌ها
+- تحلیل ریسک با استفاده از هوش مصنوعی Google Gemini و تولید دسته‌ای مخاطرات
+- پیگیری اقدامات اصلاحی و پیشگیرانه (CAPA)
+- ماتریس ریسک تعاملی
+- هشدار برای ریسک‌های بالا و گردش کار اطلاع‌رسانی
+- ایجاد گزارش‌های دوره‌ای HSE
+- بایگانی و بازیابی کاربرگ‌ها
+- نمایش رسمی جهت چاپ و امکان خروجی گرفتن به فرمت Microsoft Word
+- وارد کردن فایل/تصویر برای استخراج داده‌های FMEA
+- همگام‌سازی با سرور مرکزی به همراه قابلیت ذخیره‌سازی در مرورگر (به عنوان پشتیبان)
+- پشتیبانی از استقرار روی Windows Server و IIS
 
-- FMEA worksheets and hazard management
-- S/O/D initial and residual risk scoring
-- RPN calculation and automatic risk judgments
-- Google Gemini-powered risk analysis and batch hazard generation
-- CAPA corrective-action tracking
-- Interactive risk matrix
-- High-risk alerts and notification workflow
-- Periodic HSE report creation
-- Worksheet archiving and restoration
-- Official print views and Microsoft Word export
-- File/image import for extracting FMEA data
-- Central server synchronization with browser storage fallback
-- Windows Server and IIS deployment support
+## پشته فناوری (Technology Stack)
 
-## Technology Stack
-
-- Next.js 15 App Router
+- Next.js 15 (با استفاده از App Router)
 - React 19
 - TypeScript
 - Tailwind CSS 4
@@ -29,13 +27,13 @@ A Persian-language, web-based HSE risk assessment and FMEA management system bui
 - IIS HTTP Platform Handler
 - Lucide React
 
-## Requirements
+## پیش‌نیازها
 
-- Node.js 20 or newer
+- Node.js نسخه ۲۰ یا جدیدتر
 - npm
-- A Google Gemini API key
+- کلید API مربوط به Google Gemini
 
-## Installation
+## نصب
 
 ```bash
 git clone https://github.com/persia67/E.FMEA.git
@@ -43,105 +41,101 @@ cd E.FMEA
 npm install --legacy-peer-deps
 ```
 
-## Environment Configuration
+## پیکربندی محیط
 
-Copy `.env.example` to `.env.local`:
+فایل `.env.example` را به `.env.local` کپی کنید:
 
 ```bash
 cp .env.example .env.local
 ```
 
-Configure:
+پیکربندی:
 
 ```dotenv
 GEMINI_API_KEY="your-gemini-api-key"
 APP_URL="http://localhost:3000"
 ```
 
-## Development
+## توسعه (Development)
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+سپس به آدرس [http://localhost:3000](http://localhost:3000) مراجعه کنید.
 
-## Production
+## محیط عملیاتی (Production)
 
 ```bash
 npm run build
 npm start
 ```
 
-The application listens on port `3000` by default.
+این برنامه به‌طور پیش‌فرض روی پورت `3000` اجرا می‌شود. ## استقرار در ویندوز سرور
 
-## Windows Server Deployment
-
-Run the included setup script:
+اسکریپت راه‌اندازی (setup) موجود را اجرا کنید:
 
 ```bat
 deploy\setup-windows-server.bat
 ```
 
-The script:
+این اسکریپت:
 
-- Verifies Node.js
-- Installs production dependencies
-- Builds the application
-- Opens port `3000` in Windows Firewall
-- Starts Next.js on `0.0.0.0:3000`
+- وجود Node.js را بررسی می‌کند
+- وابستگی‌های (dependencies) مورد نیاز برای محیط عملیاتی (production) را نصب می‌کند
+- برنامه را بیلد (build) می‌کند
+- پورت `3000` را در فایروال ویندوز باز می‌کند
+- برنامه Next.js را روی آدرس `0.0.0.0:3000` اجرا می‌کند
 
-For IIS deployment, `deploy/web.config` can be placed in the application directory.
+برای استقرار روی IIS، می‌توانید فایل `deploy/web.config` را در دایرکتوری برنامه قرار دهید.
 
-PM2 deployment is also available:
+استقرار با استفاده از PM2 نیز امکان‌پذیر است:
 
 ```bash
 pm2 start deploy/ecosystem.config.js
 ```
 
-## API Routes
+## مسیرهای API (API Routes)
 
-| Route | Purpose |
+| مسیر (Route) | هدف |
 |---|---|
-| `GET /api/fmea/data` | Load worksheets, reports, alerts, and users |
-| `POST /api/fmea/data` | Synchronize application data |
-| `POST /api/fmea/analyze` | Analyze a hazard with Gemini |
-| `POST /api/fmea/import-file` | Extract FMEA records from uploaded files or images |
+| `GET /api/fmea/data` | بارگذاری کاربرگ‌ها، گزارش‌ها، هشدارها و کاربران |
+| `POST /api/fmea/data` | همگام‌سازی داده‌های برنامه |
+| `POST /api/fmea/analyze` | تحلیل یک خطر (Hazard) با استفاده از Gemini |
+| `POST /api/fmea/import-file` | استخراج رکوردهای FMEA از فایل‌ها یا تصاویر بارگذاری‌شده |
 
-## Main Views
+## نماهای اصلی (Main Views)
 
-- FMEA worksheet table
-- Hazard creation and editing
-- AI batch assistant
-- File and image import
-- Risk matrix
-- Periodic reports
-- Alert center
-- Archive manager
-- Database/schema view
-- Official print view
+- جدول کاربرگ FMEA
+- ایجاد و ویرایش خطرات (Hazards)
+- دستیار هوش مصنوعی (AI Assistant) برای پردازش دسته‌ای
+- وارد کردن فایل و تصویر
+- ماتریس ریسک
+- گزارش‌های دوره‌ای
+- مرکز هشدارها
+- مدیریت آرشیو
+- نمایش پایگاه داده/طرح‌واره (Schema)
+- نمای مخصوص چاپ رسمی
 
-## Data Storage
+## ذخیره‌سازی داده‌ها
 
-The application primarily uses the central API at `/api/fmea/data`.
-
-When the server is unavailable, it falls back to browser `localStorage` keys:
+این برنامه عمدتاً از API مرکزی در مسیر `/api/fmea/data` استفاده می‌کند. در صورتی که سرور در دسترس نباشد، برنامه به کلیدهای `localStorage` در مرورگر متوسل می‌شود:
 
 - `fmea_pro_worksheets_v2`
 - `fmea_pro_reports_v2`
 - `fmea_pro_alerts_v2`
 
-## Scripts
+## اسکریپت‌ها
 
 ```bash
-npm run dev          # Start development server
-npm run build        # Create production build
-npm start            # Start production server
-npm run start:server # Start on 0.0.0.0:3000
-npm run lint         # Run ESLint
-npm run clean        # Run the configured clean script
+npm run dev          # اجرای سرور توسعه (development server)
+npm run build        # ایجاد نسخه نهایی (production build)
+npm start            # اجرای سرور در محیط عملیاتی (production server)
+npm run start:server # اجرا روی آدرس 0.0.0.0:3000
+npm run lint         # اجرای ESLint
+npm run clean        # اجرای اسکریپت پاک‌سازی (clean script) پیکربندی‌شده
 ```
 
-## License
+## مجوز (License)
 
-No license has been specified for this repository.
+هیچ مجوزی برای این مخزن (repository) تعیین نشده است.
